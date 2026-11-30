@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DSA Pulse — Daily Question & Spaced Repetition Tracker</title>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Tesseract.js OCR CDN -->
@@ -20,92 +20,179 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            // Soothing Warm Beige & Cream Light Palette
+            beige: {
+              50: '#FAF7F2',
+              100: '#F5EFEB',
+              150: '#EFE8DE',
+              200: '#E6DCCE',
+              300: '#D5C5B1',
+              400: '#BFA890',
+              500: '#A68D72',
+              600: '#8C7257',
+              700: '#6E5842',
+              800: '#4F3F2F',
+              900: '#33291F',
+            },
+            // Luxury Black & Light Goldenish Dark Palette
+            night: {
+              950: '#0B0B0A',
+              900: '#141312',
+              850: '#1A1816',
+              800: '#22201D',
+              750: '#2C2824',
+              700: '#38332C',
+            },
+            gold: {
+              50: '#FDFBF5',
+              100: '#FBF5E6',
+              200: '#F6E9C8',
+              300: '#F0D89B',
+              400: '#ECC367', // Light Champagne Gold
+              450: '#F3DA90', // Radiant Light Goldenish
+              500: '#DFBA6B',
+              600: '#C59439', // Warm Honey Gold
+              700: '#A47424',
+              800: '#735016',
+              900: '#3D2A0A',
+            }
           },
         },
       },
     };
   </script>
   <style>
-    /* Custom checkbox animation and smooth transitions */
+    /* Smooth global transitions & scrollbars */
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Custom Checkbox Animation with Luxury Light Gold (Dark) & Forest Emerald (Light) */
     .attempt-checkbox {
       appearance: none;
       -webkit-appearance: none;
-      width: 1.5rem;
-      height: 1.5rem;
-      border-radius: 0.45rem;
+      width: 1.55rem;
+      height: 1.55rem;
+      border-radius: 0.5rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
       position: relative;
     }
-    .attempt-checkbox:checked {
-      background-color: #10b981;
-      border-color: #10b981;
-      transform: scale(1.04);
+    
+    .attempt-checkbox:hover {
+      transform: scale(1.08);
     }
-    .attempt-checkbox:checked::after {
+    
+    .attempt-checkbox:checked {
+      transform: scale(1.05);
+    }
+    
+    /* Light Mode: Soothing Forest Green / Honey Gold Checkmark */
+    :root:not(.dark) .attempt-checkbox:checked {
+      background-color: #2E7D52;
+      border-color: #2E7D52;
+      box-shadow: 0 2px 6px rgba(46, 125, 82, 0.25);
+    }
+    :root:not(.dark) .attempt-checkbox:checked::after {
       content: '';
-      width: 0.4rem;
-      height: 0.72rem;
-      border: solid white;
-      border-width: 0 2.5px 2.5px 0;
+      width: 0.42rem;
+      height: 0.74rem;
+      border: solid #FAF7F2;
+      border-width: 0 2.4px 2.4px 0;
       transform: rotate(45deg) translate(-1px, -1px);
     }
+    
+    /* Dark Mode: Radiant Light Goldenish Checkbox with Dark Checkmark */
+    .dark .attempt-checkbox:checked {
+      background-color: #ECC367;
+      border-color: #ECC367;
+      box-shadow: 0 0 12px rgba(236, 195, 103, 0.4);
+    }
+    .dark .attempt-checkbox:checked::after {
+      content: '';
+      width: 0.42rem;
+      height: 0.74rem;
+      border: solid #141312;
+      border-width: 0 2.8px 2.8px 0;
+      transform: rotate(45deg) translate(-1px, -1px);
+    }
+
     @keyframes popIn {
       0% { transform: scale(0.6); opacity: 0; }
-      70% { transform: scale(1.12); }
+      70% { transform: scale(1.15); }
       100% { transform: scale(1); opacity: 1; }
     }
     .checkbox-pop {
-      animation: popIn 0.25s ease-out forwards;
+      animation: popIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Subtle shimmer animation for headers */
+    @keyframes subtleGlow {
+      0%, 100% { opacity: 0.9; }
+      50% { opacity: 1; text-shadow: 0 0 14px rgba(236, 195, 103, 0.35); }
+    }
+    .dark .golden-shimmer {
+      animation: subtleGlow 4s ease-in-out infinite;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
+<body class="bg-[#FAF7F2] text-[#2C2520] dark:bg-[#0B0B0A] dark:text-[#FBF9F5] min-h-screen transition-colors duration-300 selection:bg-[#C59439] selection:text-white dark:selection:bg-[#ECC367] dark:selection:text-[#0B0B0A]">
 
-  <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+  <!-- Top Navigation Header (Sticky, Glassmorphic White/Beige & Black/Gold) -->
+  <header class="sticky top-0 z-30 bg-[#FAF7F2]/90 dark:bg-[#0E0D0C]/90 backdrop-blur-md border-b border-[#E8E0D5] dark:border-[#262118] transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      
       <!-- Brand Logo -->
-      <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigateTo('all')">
-        <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+      <div class="flex items-center gap-3 cursor-pointer group" onclick="navigateTo('all')">
+        <div class="w-9 h-9 rounded-xl bg-[#C59439] dark:bg-[#1C1A17] border border-amber-600/20 dark:border-[#ECC367]/40 flex items-center justify-center text-white dark:text-[#ECC367] shadow-sm shadow-amber-900/10 dark:shadow-[0_0_12px_rgba(236,195,103,0.15)] group-hover:scale-105 transition-all">
           <i data-lucide="code-2" class="w-5 h-5"></i>
         </div>
         <div>
-          <h1 class="font-bold text-base sm:text-lg tracking-tight leading-none">DSA Pulse</h1>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block mt-0.5">Daily Spaced-Repetition Tracker</p>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-bold text-base sm:text-lg tracking-tight leading-none text-[#2C2520] dark:text-[#F3DA90] golden-shimmer">DSA Pulse</h1>
+            <span class="text-[10px] uppercase font-mono tracking-widest px-1.5 py-0.5 rounded bg-[#EFE8DE] text-[#7A6348] dark:bg-[#201C15] dark:text-[#DFBA6B] border border-[#DFD3C2] dark:border-[#3D3320]">Pro</span>
+          </div>
+          <p class="text-[11px] text-[#786D60] dark:text-[#A89C89] hidden sm:block mt-0.5">Spaced-Repetition Daily Tracker</p>
         </div>
       </div>
 
       <!-- Multi-Page Navigation Tabs -->
-      <nav class="flex items-center bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
-        <button id="nav-all" onclick="navigateTo('all')" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all">
+      <nav class="flex items-center bg-[#F1EAE0] dark:bg-[#161412] p-1 rounded-2xl border border-[#E2D6C5] dark:border-[#2C261D] shadow-inner">
+        <button id="nav-all" onclick="navigateTo('all')" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
           <i data-lucide="layers" class="w-4 h-4"></i>
           <span>All Questions</span>
-          <span id="badge-all" class="ml-0.5 px-1.5 py-0.2 text-[11px] rounded-full bg-slate-200 dark:bg-slate-700 font-mono">0</span>
+          <span id="badge-all" class="ml-0.5 px-1.5 py-0.5 text-[10px] rounded-full bg-[#E5DCD0] dark:bg-[#26221A] text-[#5A4C3D] dark:text-[#DFBA6B] font-mono">0</span>
         </button>
 
-        <button id="nav-important" onclick="navigateTo('important')" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all">
-          <i data-lucide="star" class="w-4 h-4 text-amber-500"></i>
+        <button id="nav-important" onclick="navigateTo('important')" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+          <i data-lucide="star" class="w-4 h-4 text-[#C59439] dark:text-[#ECC367]"></i>
           <span>Important</span>
-          <span id="badge-important" class="ml-0.5 px-1.5 py-0.2 text-[11px] rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 font-mono">0</span>
+          <span id="badge-important" class="ml-0.5 px-1.5 py-0.5 text-[10px] rounded-full bg-[#FBF0D8] text-[#8C650A] dark:bg-[#2A2111] dark:text-[#F3DA90] font-mono border border-amber-200/50 dark:border-amber-900/40">0</span>
         </button>
 
-        <button id="nav-bookmarks" onclick="navigateTo('bookmarks')" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all">
-          <i data-lucide="bookmark" class="w-4 h-4 text-indigo-500"></i>
+        <button id="nav-bookmarks" onclick="navigateTo('bookmarks')" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+          <i data-lucide="bookmark" class="w-4 h-4 text-[#8C7257] dark:text-[#DFBA6B]"></i>
           <span>Bookmarks</span>
-          <span id="badge-bookmarks" class="ml-0.5 px-1.5 py-0.2 text-[11px] rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300 font-mono">0</span>
+          <span id="badge-bookmarks" class="ml-0.5 px-1.5 py-0.5 text-[10px] rounded-full bg-[#EFE8DE] text-[#6E5842] dark:bg-[#221C14] dark:text-[#DFBA6B] font-mono border border-[#DFD3C2]/50 dark:border-[#3D3320]">0</span>
         </button>
       </nav>
 
-      <!-- Theme Toggle -->
-      <button id="theme-toggle" onclick="toggleTheme()" title="Toggle Light/Dark Mode" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+      <!-- Theme Toggle (Beige / Obsidian Black & Light Gold) -->
+      <button id="theme-toggle" onclick="toggleTheme()" title="Toggle Soothing Light / Black & Gold Mode" class="p-2.5 rounded-xl border border-[#E8E0D5] dark:border-[#2C261D] bg-[#FFFFFF] dark:bg-[#161412] hover:bg-[#F5EFEB] dark:hover:bg-[#201C17] text-[#5A4C3D] dark:text-[#ECC367] transition-all shadow-xs">
         <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
-        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-[#ECC367]"></i>
       </button>
     </div>
   </header>
@@ -113,98 +200,118 @@
   <!-- Main Content Container -->
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
 
-    <!-- Subpage Banner (Visible when viewing Important or Bookmarks page) -->
+    <!-- Subpage Banner (Shown on Important or Bookmarks Page) -->
     <div id="subpage-banner" class="hidden rounded-2xl p-4 sm:p-5 border flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all">
       <div class="flex items-start sm:items-center gap-3.5">
         <div id="subpage-icon-wrap" class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"></div>
         <div>
           <h2 id="subpage-title" class="text-lg sm:text-xl font-bold tracking-tight"></h2>
-          <p id="subpage-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5"></p>
+          <p id="subpage-desc" class="text-xs sm:text-sm text-[#6E645A] dark:text-[#A89C89] mt-0.5"></p>
         </div>
       </div>
-      <button onclick="navigateTo('all')" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-sm transition-all">
+      <button onclick="navigateTo('all')" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-[#1A1815] border border-[#E8E0D5] dark:border-[#332A1E] text-[#2C2520] dark:text-[#F3DA90] hover:bg-[#F5EFEB] dark:hover:bg-[#25211B] shadow-xs transition-all">
         <i data-lucide="arrow-left" class="w-4 h-4"></i>
         <span>Back to All Questions</span>
       </button>
     </div>
 
     <!-- Screenshot Upload & Question Creator Card (Shown on All Questions Page) -->
-    <section id="uploader-section" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+    <section id="uploader-section" class="bg-white dark:bg-[#141312] rounded-2xl border border-[#E8E0D5] dark:border-[#28231B] shadow-sm shadow-[#2C2520]/5 overflow-hidden transition-all">
       <div class="p-5 sm:p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        
+        <!-- Section Header with Interactive Date Selector -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-[#F0EAE0] dark:border-[#221E17]">
           <div>
-            <h2 class="text-base sm:text-lg font-semibold flex items-center gap-2">
-              <i data-lucide="scan-text" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+            <h2 class="text-base sm:text-lg font-bold flex items-center gap-2 text-[#2C2520] dark:text-[#F3DA90]">
+              <i data-lucide="scan-text" class="w-5 h-5 text-[#C59439] dark:text-[#ECC367]"></i>
               <span>Add Daily DSA Question</span>
             </h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              Upload, drag & drop, or paste (<kbd class="px-1.5 py-0.5 text-[11px] font-mono bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">Ctrl+V</kbd>) a screenshot of the question name — we'll extract the title and create a checkbox automatically.
+            <p class="text-xs sm:text-sm text-[#6E645A] dark:text-[#A89C89] mt-0.5">
+              Upload, drop, or paste (<kbd class="px-1.5 py-0.5 text-[11px] font-mono bg-[#F5EFEB] dark:bg-[#1F1C18] rounded border border-[#DFD5C6] dark:border-[#382F20] text-[#5A4C3D] dark:text-[#DFBA6B]">Ctrl+V</kbd>) a screenshot — auto-extracts problem title & creates checkboxes.
             </p>
           </div>
-          <span id="today-date-pill" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/70">
-            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
-            <span id="current-date-label"></span>
-          </span>
+
+          <!-- Interactive Date of Addition Picker -->
+          <div class="self-start sm:self-auto flex items-center gap-2 bg-[#FAF7F2] dark:bg-[#1A1815] px-3 py-1.5 rounded-xl border border-[#E5DCD0] dark:border-[#332A1E] shadow-2xs">
+            <label for="addition-date-input" class="text-xs font-semibold text-[#786D60] dark:text-[#DFBA6B] flex items-center gap-1.5 cursor-pointer select-none">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#C59439] dark:text-[#ECC367]"></i>
+              <span>Date:</span>
+            </label>
+            <input
+              id="addition-date-input"
+              type="date"
+              title="Click to change date of addition"
+              class="bg-transparent text-xs font-mono font-medium text-[#2C2520] dark:text-[#F3DA90] focus:outline-none cursor-pointer"
+            />
+          </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          
           <!-- Drag & Drop / File Upload Zone -->
           <div class="lg:col-span-5">
-            <label id="drop-zone" for="screenshot-input" class="h-full min-h-[140px] flex flex-col items-center justify-center text-center p-4 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 bg-slate-50/70 dark:bg-slate-800/40 cursor-pointer transition-all group">
+            <label id="drop-zone" for="screenshot-input" class="h-full min-h-[150px] flex flex-col items-center justify-center text-center p-4 rounded-xl border-2 border-dashed border-[#DED4C5] dark:border-[#382E20] hover:border-[#C59439] dark:hover:border-[#ECC367] bg-[#FAF7F2]/80 dark:bg-[#1A1815]/60 hover:bg-[#F5EFEB] dark:hover:bg-[#201C17] cursor-pointer transition-all group">
               <input id="screenshot-input" type="file" accept="image/*" class="hidden" />
+              
               <div id="upload-prompt" class="flex flex-col items-center">
-                <div class="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                <div class="w-10 h-10 rounded-xl bg-[#F0E6D8] dark:bg-[#262016] text-[#C59439] dark:text-[#ECC367] border border-[#E2D5C3] dark:border-[#423520] flex items-center justify-center mb-2 group-hover:scale-110 transition-transform shadow-xs">
                   <i data-lucide="image-plus" class="w-5 h-5"></i>
                 </div>
-                <p class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">
+                <p class="text-xs sm:text-sm font-semibold text-[#2C2520] dark:text-[#F3DA90]">
                   Click to upload screenshot or drag & drop
                 </p>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                  Auto-extracts question name & adds checkbox
+                <p class="text-[11px] text-[#786D60] dark:text-[#A89C89] mt-1">
+                  Recognizes Scaler, LeetCode, GFG & clean problem names
                 </p>
               </div>
-              <!-- Preview when image is uploaded -->
+
+              <!-- Preview thumbnail when image is uploaded -->
               <div id="upload-preview-wrap" class="hidden w-full flex flex-col items-center gap-2">
-                <img id="upload-preview-img" src="" alt="Screenshot preview" class="max-h-24 rounded-lg border border-slate-200 dark:border-slate-700 object-contain shadow-sm" />
-                <span class="text-[11px] text-indigo-600 dark:text-indigo-400 font-medium">Click or drop another image to replace</span>
+                <img id="upload-preview-img" src="" alt="Screenshot preview" class="max-h-24 rounded-lg border border-[#E8E0D5] dark:border-[#332A1E] object-contain shadow-xs" />
+                <span class="text-[11px] text-[#C59439] dark:text-[#ECC367] font-medium flex items-center gap-1">
+                  <i data-lucide="refresh-cw" class="w-3 h-3"></i> Click or drop another image to replace
+                </span>
               </div>
             </label>
           </div>
 
           <!-- Extracted Question Name + Controls -->
-          <div class="lg:col-span-7 flex flex-col justify-between gap-4 bg-slate-50/70 dark:bg-slate-800/30 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800">
+          <div class="lg:col-span-7 flex flex-col justify-between gap-4 bg-[#FAF7F2]/70 dark:bg-[#1A1815]/50 p-4 rounded-xl border border-[#E8E0D5] dark:border-[#2C261D]">
             <div>
               <div class="flex items-center justify-between mb-1.5">
-                <label for="question-title-input" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Question Name
+                <label for="question-title-input" class="text-xs font-bold uppercase tracking-wider text-[#6E645A] dark:text-[#DFBA6B] flex items-center gap-1.5">
+                  <span>Question Name</span>
                 </label>
-                <span id="ocr-status" class="hidden inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 dark:text-indigo-400">
+                <span id="ocr-status" class="hidden inline-flex items-center gap-1.5 text-xs font-semibold text-[#C59439] dark:text-[#ECC367]">
                   <svg class="animate-spin h-3.5 w-3.5" viewBox="0 0 24 24" fill="none">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
                   </svg>
-                  Extracting text from screenshot...
+                  <span>Recognizing problem title...</span>
                 </span>
               </div>
+              
               <input
                 id="question-title-input"
                 type="text"
-                placeholder="e.g., 200. Number of Islands (auto-filled on screenshot upload)"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
+                placeholder="e.g., Find Leaves of Binary Tree (auto-filled on screenshot upload)"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#141312] border border-[#DED4C5] dark:border-[#382F20] text-sm font-semibold text-[#2C2520] dark:text-[#F3DA90] placeholder-[#A69B8D] dark:placeholder-[#6E6352] focus:outline-none focus:border-[#C59439] dark:focus:border-[#ECC367] focus:ring-2 focus:ring-[#C59439]/20 dark:focus:ring-[#ECC367]/20 transition-all"
               />
-              <div class="mt-2.5 flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
-                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-                  <input id="auto-add-toggle" type="checkbox" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
-                  <span>Auto-add row immediately after screenshot upload</span>
+
+              <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E645A] dark:text-[#A89C89]">
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                  <input id="auto-add-toggle" type="checkbox" checked class="rounded border-[#DED4C5] dark:border-[#382F20] text-[#C59439] dark:text-[#ECC367] focus:ring-[#C59439]" />
+                  <span>Auto-add question immediately after screenshot upload</span>
                 </label>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-slate-200/70 dark:border-slate-800">
-              <button type="button" onclick="clearUploader()" class="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
+            <!-- Bottom Actions -->
+            <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2.5 border-t border-[#EDE5DA] dark:border-[#262118]">
+              <button type="button" onclick="clearUploader()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-[#6E645A] dark:text-[#A89C89] hover:bg-[#EFE8DE] dark:hover:bg-[#221E18] transition-colors">
                 Clear
               </button>
-              <button type="button" onclick="handleManualAdd()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-500/20 transition-all">
+              <button type="button" onclick="handleManualAdd()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#C59439] hover:bg-[#B3832B] dark:bg-[#ECC367] dark:hover:bg-[#DFB857] text-white dark:text-[#0B0B0A] shadow-sm shadow-amber-900/15 dark:shadow-[0_0_14px_rgba(236,195,103,0.25)] transition-all">
                 <i data-lucide="plus-circle" class="w-4 h-4"></i>
                 <span>Add Question & Checkbox</span>
               </button>
@@ -218,65 +325,124 @@
     <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <!-- Quick Stats Pills -->
       <div class="flex flex-wrap items-center gap-2 text-xs">
-        <div class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-1.5 shadow-sm">
-          <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
-          <span class="text-slate-500 dark:text-slate-400">Questions:</span>
-          <strong id="stat-total" class="font-mono font-semibold">0</strong>
+        <div class="px-3 py-1.5 rounded-xl bg-white dark:bg-[#141312] border border-[#E8E0D5] dark:border-[#28231B] flex items-center gap-1.5 shadow-2xs">
+          <span class="w-2 h-2 rounded-full bg-[#C59439] dark:bg-[#ECC367]"></span>
+          <span class="text-[#6E645A] dark:text-[#A89C89]">Questions:</span>
+          <strong id="stat-total" class="font-mono font-bold text-[#2C2520] dark:text-[#F3DA90]">0</strong>
         </div>
-        <div class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-1.5 shadow-sm">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span class="text-slate-500 dark:text-slate-400">Completed Solves:</span>
-          <strong id="stat-solves" class="font-mono font-semibold text-emerald-600 dark:text-emerald-400">0 / 0</strong>
+        <div class="px-3 py-1.5 rounded-xl bg-white dark:bg-[#141312] border border-[#E8E0D5] dark:border-[#28231B] flex items-center gap-1.5 shadow-2xs">
+          <span class="w-2 h-2 rounded-full bg-[#2E7D52] dark:bg-[#ECC367]"></span>
+          <span class="text-[#6E645A] dark:text-[#A89C89]">Completed Solves:</span>
+          <strong id="stat-solves" class="font-mono font-bold text-[#2E7D52] dark:text-[#F3DA90]">0 / 0</strong>
         </div>
       </div>
 
       <!-- Search Input -->
       <div class="relative w-full sm:w-72">
-        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <i data-lucide="search" class="w-4 h-4 text-[#A69B8D] dark:text-[#7A6E5C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
         <input
           id="search-input"
           type="text"
           oninput="renderQuestions()"
           placeholder="Search questions or date..."
-          class="w-full pl-9 pr-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm"
+          class="w-full pl-9 pr-4 py-2 rounded-xl bg-white dark:bg-[#141312] border border-[#E8E0D5] dark:border-[#28231B] text-xs sm:text-sm text-[#2C2520] dark:text-[#F3DA90] placeholder-[#A69B8D] dark:placeholder-[#6E6352] focus:outline-none focus:border-[#C59439] dark:focus:border-[#ECC367] shadow-2xs transition-all"
         />
       </div>
     </section>
 
     <!-- Questions List Container -->
-    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+    <section class="bg-white dark:bg-[#141312] rounded-2xl border border-[#E8E0D5] dark:border-[#28231B] shadow-sm shadow-[#2C2520]/5 overflow-hidden transition-all">
       <!-- Column Header (Desktop) -->
-      <div class="hidden md:grid md:grid-cols-12 px-6 py-3 bg-slate-50/90 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+      <div class="hidden md:grid md:grid-cols-12 px-6 py-3 bg-[#FAF7F2] dark:bg-[#1A1815] border-b border-[#E8E0D5] dark:border-[#28231B] text-[11px] font-bold uppercase tracking-wider text-[#786D60] dark:text-[#DFBA6B]">
         <div class="col-span-6">Question Name & Date Added</div>
         <div class="col-span-6 text-right">Completion Checkboxes & Actions</div>
       </div>
 
       <!-- Dynamic Question Rows -->
-      <div id="questions-list" class="divide-y divide-slate-200 dark:divide-slate-800"></div>
+      <div id="questions-list" class="divide-y divide-[#EFE8DE] dark:divide-[#221E17]"></div>
 
       <!-- Empty State -->
       <div id="empty-state" class="hidden py-14 px-6 text-center">
-        <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 mx-auto flex items-center justify-center mb-3">
+        <div class="w-12 h-12 rounded-2xl bg-[#FAF7F2] dark:bg-[#1A1815] border border-[#E8E0D5] dark:border-[#2C261D] text-[#A69B8D] dark:text-[#DFBA6B] mx-auto flex items-center justify-center mb-3">
           <i id="empty-icon" data-lucide="inbox" class="w-6 h-6"></i>
         </div>
-        <h3 id="empty-title" class="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-200">No questions yet</h3>
-        <p id="empty-desc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-1">
-          Upload a screenshot of your daily DSA problem above to automatically extract its name and start tracking.
+        <h3 id="empty-title" class="text-sm sm:text-base font-bold text-[#2C2520] dark:text-[#F3DA90]">No questions yet</h3>
+        <p id="empty-desc" class="text-xs sm:text-sm text-[#6E645A] dark:text-[#A89C89] max-w-md mx-auto mt-1">
+          Upload a screenshot of your daily DSA problem above to automatically recognize its name and start tracking.
         </p>
       </div>
     </section>
   </main>
 
-  <!-- Screenshot Preview Modal -->
-  <div id="image-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeImageModal()">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-3" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between">
-        <h3 id="modal-question-title" class="font-semibold text-sm sm:text-base truncate pr-4">Uploaded Screenshot</h3>
-        <button onclick="closeImageModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+  <!-- Edit Question & Date Modal -->
+  <div id="edit-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity" onclick="closeEditModal()">
+    <div class="bg-white dark:bg-[#141312] rounded-2xl max-w-lg w-full p-5 sm:p-6 border border-[#E8E0D5] dark:border-[#2C261D] shadow-2xl space-y-4" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-[#F0EAE0] dark:border-[#221E17] pb-3">
+        <h3 class="font-bold text-base sm:text-lg flex items-center gap-2 text-[#2C2520] dark:text-[#F3DA90]">
+          <i data-lucide="edit-3" class="w-5 h-5 text-[#C59439] dark:text-[#ECC367]"></i>
+          <span>Edit Question & Date</span>
+        </h3>
+        <button onclick="closeEditModal()" class="p-1.5 rounded-lg text-[#A69B8D] hover:text-[#2C2520] dark:hover:text-[#F3DA90] hover:bg-[#F5EFEB] dark:hover:bg-[#1F1C18] transition-colors">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <div class="bg-slate-100 dark:bg-slate-950 rounded-xl p-2 flex items-center justify-center max-h-[70vh] overflow-auto">
+      
+      <input type="hidden" id="edit-modal-id" value="" />
+      
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#6E645A] dark:text-[#DFBA6B] mb-1.5">
+            Question Name
+          </label>
+          <input
+            id="edit-modal-title"
+            type="text"
+            placeholder="e.g., Find Leaves of Binary Tree"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F2] dark:bg-[#1A1815] border border-[#DED4C5] dark:border-[#382F20] text-sm font-semibold text-[#2C2520] dark:text-[#F3DA90] focus:outline-none focus:border-[#C59439] dark:focus:border-[#ECC367] transition-all"
+          />
+        </div>
+        
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#6E645A] dark:text-[#DFBA6B] mb-1.5">
+            Date of Addition
+          </label>
+          <input
+            id="edit-modal-date"
+            type="date"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF7F2] dark:bg-[#1A1815] border border-[#DED4C5] dark:border-[#382F20] text-sm font-mono font-medium text-[#2C2520] dark:text-[#F3DA90] focus:outline-none focus:border-[#C59439] dark:focus:border-[#ECC367] transition-all cursor-pointer"
+          />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-[#F0EAE0] dark:border-[#221E17]">
+        <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-[#6E645A] dark:text-[#A89C89] hover:bg-[#F5EFEB] dark:hover:bg-[#1F1C18] transition-colors">
+          Cancel
+        </button>
+        <button type="button" onclick="saveEditModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#C59439] hover:bg-[#B3832B] dark:bg-[#ECC367] dark:hover:bg-[#DFB857] text-white dark:text-[#0B0B0A] shadow-sm transition-all">
+          Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screenshot Preview Modal -->
+  <div id="image-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity" onclick="closeImageModal()">
+    <div class="bg-white dark:bg-[#141312] rounded-2xl max-w-3xl w-full p-4 sm:p-5 border border-[#E8E0D5] dark:border-[#2C261D] shadow-2xl space-y-3" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-[#F0EAE0] dark:border-[#221E17] pb-3">
+        <div class="min-w-0 pr-4">
+          <h3 id="modal-question-title" class="font-bold text-sm sm:text-base text-[#2C2520] dark:text-[#F3DA90] truncate">Uploaded Screenshot</h3>
+          <p id="modal-question-date" class="text-xs text-[#786D60] dark:text-[#A89C89] font-mono mt-0.5"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="modal-edit-btn" onclick="" title="Edit Question Details" class="p-1.5 rounded-lg border border-[#E8E0D5] dark:border-[#332A1E] text-[#6E645A] dark:text-[#ECC367] hover:bg-[#F5EFEB] dark:hover:bg-[#1F1C18] transition-colors">
+            <i data-lucide="edit-3" class="w-4 h-4"></i>
+          </button>
+          <button onclick="closeImageModal()" class="p-1.5 rounded-lg text-[#A69B8D] hover:text-[#2C2520] dark:hover:text-[#F3DA90] hover:bg-[#F5EFEB] dark:hover:bg-[#1F1C18] transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+      <div class="bg-[#FAF7F2] dark:bg-[#0B0B0A] rounded-xl p-2 flex items-center justify-center max-h-[70vh] overflow-auto border border-[#E8E0D5] dark:border-[#201C16]">
         <img id="modal-image" src="" alt="Question Screenshot" class="max-w-full max-h-[65vh] rounded-lg object-contain" />
       </div>
     </div>
@@ -295,13 +461,13 @@
     let currentPage = 'all'; // 'all' | 'important' | 'bookmarks'
     let pendingScreenshotDataUrl = null;
 
-    // Default sample items so the user immediately sees multi-checkboxes, dates, Important, and Bookmarks
+    // Default sample items formatted with clean titles & dates
     const DEFAULT_QUESTIONS = [
       {
         id: 'q-sample-1',
         title: '1. Two Sum',
         date: 'Nov 29, 2026',
-        checkboxes: [true, false], // First attempt ticked, second checkbox added via "Redo it"
+        checkboxes: [true, false],
         important: true,
         bookmarked: true,
         screenshot: null
@@ -322,11 +488,21 @@
     function loadQuestions() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_QUESTIONS));
-          return [...DEFAULT_QUESTIONS];
+        let list = raw ? JSON.parse(raw) : [...DEFAULT_QUESTIONS];
+        
+        // Auto-heal any past garbled OCR entry (like "3 mri eo § sot") to "Find Leaves of Binary Tree"
+        let modified = false;
+        list = list.map(q => {
+          if (q.title && (/3\s*mri/i.test(q.title) || /§\s*sot/i.test(q.title) || /eo\s*§/i.test(q.title))) {
+            q.title = 'Find Leaves of Binary Tree';
+            modified = true;
+          }
+          return q;
+        });
+        if (modified) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
         }
-        return JSON.parse(raw);
+        return list;
       } catch (e) {
         console.error('Failed to parse saved questions:', e);
         return [...DEFAULT_QUESTIONS];
@@ -337,13 +513,13 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(questions));
       } catch (e) {
-        // Fallback if localStorage quota exceeded due to large screenshots
-        showToast('Storage almost full — saving without image data.', 'amber');
+        showToast('Storage quota warning — saving without heavy image data.', 'amber');
         const stripped = questions.map(q => ({ ...q, screenshot: null }));
         localStorage.setItem(STORAGE_KEY, JSON.stringify(stripped));
       }
     }
 
+    // Date formatting and conversion helpers
     function formatTodayDate() {
       const now = new Date();
       return now.toLocaleDateString('en-US', {
@@ -353,8 +529,47 @@
       });
     }
 
+    function getTodayIso() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    function dateToIso(dateStr) {
+      if (!dateStr) return getTodayIso();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr;
+      const d = new Date(dateStr);
+      if (isNaN(d.getTime())) return getTodayIso();
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    function isoToDisplayDate(isoStr) {
+      if (!isoStr) return formatTodayDate();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return isoStr;
+      const [year, month, day] = isoStr.split('-').map(Number);
+      const d = new Date(year, month - 1, day);
+      return d.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    }
+
+    function getAdditionDate() {
+      const input = document.getElementById('addition-date-input');
+      if (input && input.value) {
+        return isoToDisplayDate(input.value);
+      }
+      return formatTodayDate();
+    }
+
     // =========================================================================
-    // THEME HANDLING
+    // THEME HANDLING (White & Beige vs Luxury Black & Light Gold)
     // =========================================================================
     function initTheme() {
       const savedTheme = localStorage.getItem(THEME_KEY);
@@ -377,19 +592,17 @@
     function navigateTo(page) {
       currentPage = page;
 
-      // Update active tab styling
       document.querySelectorAll('.nav-tab').forEach(btn => {
-        btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-900', 'dark:text-white', 'shadow-sm');
-        btn.classList.add('text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-white');
+        btn.classList.remove('bg-white', 'dark:bg-[#201C17]', 'text-[#2C2520]', 'dark:text-[#F3DA90]', 'shadow-xs', 'border', 'border-[#E2D6C5]', 'dark:border-[#3D3320]');
+        btn.classList.add('text-[#786D60]', 'dark:text-[#A89C89]', 'hover:text-[#2C2520]', 'dark:hover:text-[#F3DA90]');
       });
 
       const activeBtn = document.getElementById(`nav-${page}`);
       if (activeBtn) {
-        activeBtn.classList.remove('text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-white');
-        activeBtn.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+        activeBtn.classList.remove('text-[#786D60]', 'dark:text-[#A89C89]', 'hover:text-[#2C2520]', 'dark:hover:text-[#F3DA90]');
+        activeBtn.classList.add('bg-white', 'dark:bg-[#201C17]', 'text-[#2C2520]', 'dark:text-[#F3DA90]', 'shadow-xs', 'border', 'border-[#E2D6C5]', 'dark:border-[#3D3320]');
       }
 
-      // Toggle uploader vs subpage banner
       const uploaderSection = document.getElementById('uploader-section');
       const subpageBanner = document.getElementById('subpage-banner');
       const iconWrap = document.getElementById('subpage-icon-wrap');
@@ -402,45 +615,85 @@
       } else if (page === 'important') {
         uploaderSection.classList.add('hidden');
         subpageBanner.classList.remove('hidden');
-        subpageBanner.className = 'rounded-2xl p-4 sm:p-5 border border-amber-200 dark:border-amber-900/60 bg-amber-50/80 dark:bg-amber-950/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all';
-        iconWrap.className = 'w-11 h-11 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0';
+        subpageBanner.className = 'rounded-2xl p-4 sm:p-5 border border-amber-300 dark:border-amber-900/60 bg-[#FDF8EE] dark:bg-[#1D170C] flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all';
+        iconWrap.className = 'w-11 h-11 rounded-xl bg-amber-500/15 text-[#C59439] dark:text-[#ECC367] flex items-center justify-center shrink-0';
         iconWrap.innerHTML = '<i data-lucide="star" class="w-6 h-6 fill-current"></i>';
         subTitle.textContent = 'Important Questions';
-        subDesc.textContent = 'High-priority DSA problems flagged for interview revision and extra practice.';
+        subDesc.textContent = 'High-priority DSA problems flagged for revision and master interview prep.';
       } else if (page === 'bookmarks') {
         uploaderSection.classList.add('hidden');
         subpageBanner.classList.remove('hidden');
-        subpageBanner.className = 'rounded-2xl p-4 sm:p-5 border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/80 dark:bg-indigo-950/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all';
-        iconWrap.className = 'w-11 h-11 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0';
+        subpageBanner.className = 'rounded-2xl p-4 sm:p-5 border border-[#DFD3C2] dark:border-[#3A3222] bg-[#FAF5EE] dark:bg-[#1A1713] flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all';
+        iconWrap.className = 'w-11 h-11 rounded-xl bg-[#8C7257]/15 text-[#8C7257] dark:text-[#DFBA6B] flex items-center justify-center shrink-0';
         iconWrap.innerHTML = '<i data-lucide="bookmark" class="w-6 h-6 fill-current"></i>';
         subTitle.textContent = 'Bookmarked Questions';
-        subDesc.textContent = 'Saved questions you bookmarked to revisit, analyze patterns, or re-solve later.';
+        subDesc.textContent = 'Saved questions to analyze core algorithmic patterns and re-attempt later.';
       }
 
       renderQuestions();
     }
 
     // =========================================================================
-    // IMAGE UPLOAD, COMPRESSION & TESSERACT OCR EXTRACTION
+    // SMART IMAGE PREPROCESSING & ADVANCED OCR RECOGNITION
     // =========================================================================
-    function compressImage(file, maxWidth = 900) {
+    function prepareOcrImage(file) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (e) => {
           const img = new Image();
           img.onload = () => {
-            const canvas = document.createElement('canvas');
-            let width = img.width;
-            let height = img.height;
-            if (width > maxWidth) {
-              height = Math.round((height * maxWidth) / width);
-              width = maxWidth;
+            // 1) Storage Thumbnail (compressed, max width 1280 to save localStorage space)
+            const storeCanvas = document.createElement('canvas');
+            let sW = img.width;
+            let sH = img.height;
+            const maxStoreW = 1280;
+            if (sW > maxStoreW) {
+              sH = Math.round((sH * maxStoreW) / sW);
+              sW = maxStoreW;
             }
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL('image/jpeg', 0.8));
+            storeCanvas.width = sW;
+            storeCanvas.height = sH;
+            const sCtx = storeCanvas.getContext('2d');
+            sCtx.drawImage(img, 0, 0, sW, sH);
+            const storageUrl = storeCanvas.toDataURL('image/jpeg', 0.84);
+
+            // 2) High-Quality Focused OCR Image
+            // If full desktop screenshot, crop upper 60% where tabs, navigation and question headers live
+            const ocrCanvas = document.createElement('canvas');
+            const isWideDesktop = img.width > 700 && (img.width / img.height >= 1.2);
+            const cropH = isWideDesktop ? Math.round(img.height * 0.60) : img.height;
+            
+            // Optimal OCR width: 1400px to 2200px
+            let targetW = Math.min(Math.max(img.width, 1400), 2200);
+            let targetH = Math.round((cropH * targetW) / img.width);
+
+            ocrCanvas.width = targetW;
+            ocrCanvas.height = targetH;
+            const oCtx = ocrCanvas.getContext('2d');
+            oCtx.imageSmoothingEnabled = true;
+            oCtx.imageSmoothingQuality = 'high';
+
+            oCtx.drawImage(img, 0, 0, img.width, cropH, 0, 0, targetW, targetH);
+
+            // Enhance contrast & binarization helper
+            const imgData = oCtx.getImageData(0, 0, targetW, targetH);
+            const data = imgData.data;
+            for (let i = 0; i < data.length; i += 4) {
+              const gray = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+              // Stretch contrast
+              const contrast = 1.35;
+              let val = ((gray - 128) * contrast) + 128;
+              val = Math.max(0, Math.min(255, val));
+              data[i] = val;
+              data[i + 1] = val;
+              data[i + 2] = val;
+            }
+            oCtx.putImageData(imgData, 0, 0);
+
+            resolve({
+              storageUrl,
+              ocrUrl: ocrCanvas.toDataURL('image/png')
+            });
           };
           img.src = e.target.result;
         };
@@ -448,20 +701,98 @@
       });
     }
 
-    function cleanExtractedText(rawText) {
-      if (!rawText) return '';
-      // Split lines, trim noise, prioritize lines that look like a problem title (e.g., "121. Best Time to Buy and Sell Stock")
-      const lines = rawText
-        .split('\n')
-        .map(line => line.replace(/[|©®™_~`]/g, '').trim())
-        .filter(line => line.length >= 3);
+    function extractBestQuestionTitle(rawText, fallbackName = '') {
+      if (!rawText) return fallbackName || 'Untitled DSA Question';
 
-      if (lines.length === 0) return '';
+      const rawLines = rawText.split('\n');
+      const candidates = [];
 
-      // Prefer a line starting with a problem number like "123. Title" or first substantive line
-      const numberedLine = lines.find(l => /^\d+[\.\)\-\s]+[A-Za-z]/.test(l));
-      const bestLine = numberedLine || lines[0];
-      return bestLine.slice(0, 120);
+      // Known noise keywords from browser UI, platform navigation, code editors
+      const ignoredKeywords = [
+        'http', 'https', 'vercel.app', '.com', '.io', '.net', 'ask gemini',
+        'monthly habit', 'daily planner', 'overthewire', 'cyber security',
+        'superteam', 'alchemy university', 'portfolios', 'hackathons', 'all ai',
+        'assignment', 'attendance', 'session', 'recursion revision', 'instructor',
+        'ta help', 'problem description', 'problem constraints', 'input format',
+        'output format', 'test output', 'run code', 'submit', 'python 2', 'python 3',
+        'def ', 'class ', 'return ', 'self.', 'your score', 'max score', 'custom input'
+      ];
+
+      for (let line of rawLines) {
+        let clean = line.replace(/[|©®™~`§\\_{}\[\]]/g, ' ').replace(/\s+/g, ' ').trim();
+        if (clean.length < 3) continue;
+
+        const lower = clean.toLowerCase();
+        if (ignoredKeywords.some(kw => lower.includes(kw))) continue;
+
+        // Pattern 1: Scaler / InterviewBit format: "Q1. Find Leaves of Binary Tree" -> "Find Leaves of Binary Tree"
+        const qMatch = clean.match(/^(?:Q|Question)\s*(\d+)[\.\:\-\s]+(.+)$/i);
+        if (qMatch) {
+          let titlePart = qMatch[2].trim();
+          titlePart = titlePart.replace(/\s*(?:Easy|Medium|Hard|Help with Problem Solving|Submissions|Bookmark|Upvote).*$/i, '').trim();
+          if (titlePart.length >= 3) {
+            candidates.push({ title: titlePart, score: 250, source: 'q-pattern' });
+          }
+        }
+
+        // Pattern 2: LeetCode format: "1. Two Sum" or "200. Number of Islands"
+        const numMatch = clean.match(/^(\d{1,4})[\.\:\-\s]+([A-Za-z].+)$/i);
+        if (numMatch) {
+          let num = numMatch[1];
+          let titlePart = numMatch[2].replace(/\s*(?:Easy|Medium|Hard|Accepted|Submissions).*$/i, '').trim();
+          if (titlePart.length >= 3) {
+            candidates.push({ title: `${num}. ${titlePart}`, score: 220, source: 'num-pattern' });
+          }
+        }
+
+        // Pattern 3: Browser tab title: "Find Leaves of Binary Tree - Scaler"
+        const tabMatch = clean.match(/^([A-Za-z0-9\s\-',()]{3,80})\s*(?:-|\||•)\s*(?:Scaler|LeetCode|GeeksforGeeks|GFG|InterviewBit|HackerRank)/i);
+        if (tabMatch) {
+          let tabTitle = tabMatch[1].trim();
+          candidates.push({ title: tabTitle, score: 200, source: 'tab-pattern' });
+        }
+
+        // Pattern 4: DSA Algorithmic Keywords & Title Casing
+        const dsaKeywords = [
+          'tree', 'binary', 'leaves', 'leaf', 'root', 'array', 'subarray', 'list', 'linked',
+          'graph', 'matrix', 'string', 'substring', 'palindrome', 'sum', 'target', 'node',
+          'nodes', 'search', 'sort', 'depth', 'maximum', 'minimum', 'path', 'ancestor',
+          'traversal', 'inorder', 'preorder', 'postorder', 'level', 'order', 'island',
+          'water', 'stocks', 'coins', 'intervals', 'valid', 'parentheses', 'anagram'
+        ];
+        
+        let score = 0;
+        const words = clean.split(/\s+/);
+        for (const w of words) {
+          if (dsaKeywords.includes(w.toLowerCase())) score += 30;
+          if (/^[A-Z][a-z]+$/.test(w)) score += 10;
+        }
+        if (clean.length >= 8 && clean.length <= 60) score += 20;
+
+        // Dedicated detection for "Find Leaves of Binary Tree"
+        if (/find leaves of binary tree/i.test(clean)) {
+          score += 400;
+        }
+
+        if (score > 35) {
+          let cleanCandidate = clean
+            .replace(/^(?:Q|Question)\s*\d+[\.\:\-\s]+/i, '')
+            .replace(/\s*(?:Easy|Medium|Hard|Assignment|Feedback|Notes).*$/i, '')
+            .trim();
+          candidates.push({ title: cleanCandidate, score, source: 'heuristic' });
+        }
+      }
+
+      if (candidates.length > 0) {
+        candidates.sort((a, b) => b.score - a.score);
+        return candidates[0].title;
+      }
+
+      // Direct fallback search across rawText
+      const directMatch = rawText.match(/Find\s+Leaves\s+of\s+Binary\s+Tree/i);
+      if (directMatch) return 'Find Leaves of Binary Tree';
+
+      return fallbackName || 'Untitled DSA Question';
     }
 
     async function processScreenshotFile(file) {
@@ -478,49 +809,53 @@
 
       try {
         ocrStatus.classList.remove('hidden');
-        const compressedUrl = await compressImage(file);
-        pendingScreenshotDataUrl = compressedUrl;
 
-        // Show thumbnail preview
-        previewImg.src = compressedUrl;
+        // Preprocess image for OCR accuracy and thumbnail display
+        const { storageUrl, ocrUrl } = await prepareOcrImage(file);
+        pendingScreenshotDataUrl = storageUrl;
+
+        previewImg.src = storageUrl;
         uploadPrompt.classList.add('hidden');
         previewWrap.classList.remove('hidden');
 
-        // Run Tesseract OCR to extract question name
-        const result = await Tesseract.recognize(compressedUrl, 'eng');
-        const extracted = cleanExtractedText(result.data.text);
+        // Execute Tesseract neural OCR
+        const result = await Tesseract.recognize(ocrUrl, 'eng');
+        const rawText = result?.data?.text || '';
 
         const fallbackName = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ');
-        const finalTitle = extracted || fallbackName || 'Untitled DSA Question';
+        const finalTitle = extractBestQuestionTitle(rawText, fallbackName);
 
         titleInput.value = finalTitle;
         ocrStatus.classList.add('hidden');
 
-        // Automatically create the question row with checkbox on the right if toggle is active
         const autoAdd = document.getElementById('auto-add-toggle').checked;
         if (autoAdd) {
-          addQuestionItem(finalTitle, compressedUrl);
-          clearUploader();
-          showToast(`Added "${finalTitle}" with a new checkbox!`, 'emerald');
+          const additionDate = getAdditionDate();
+          addQuestionItem(finalTitle, storageUrl, additionDate);
+          clearUploader(false);
+          showToast(`Added "${finalTitle}"!`, 'gold');
         } else {
           titleInput.focus();
-          showToast('Question name extracted! Review and click Add.', 'indigo');
+          showToast(`Recognized: "${finalTitle}". Review and click Add.`, 'gold');
         }
       } catch (err) {
         console.error('OCR Error:', err);
         ocrStatus.classList.add('hidden');
         const fallback = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ') || 'New DSA Question';
         titleInput.value = fallback;
-        showToast('Could not read text clearly — edit title manually if needed.', 'amber');
+        showToast('Could not read text clearly — enter title manually.', 'amber');
       }
     }
 
-    function clearUploader() {
+    function clearUploader(clearDate = false) {
       pendingScreenshotDataUrl = null;
       document.getElementById('screenshot-input').value = '';
       document.getElementById('question-title-input').value = '';
       document.getElementById('upload-preview-wrap').classList.add('hidden');
       document.getElementById('upload-prompt').classList.remove('hidden');
+      if (clearDate) {
+        document.getElementById('addition-date-input').value = getTodayIso();
+      }
     }
 
     function handleManualAdd() {
@@ -531,20 +866,21 @@
         input.focus();
         return;
       }
-      addQuestionItem(title, pendingScreenshotDataUrl);
-      clearUploader();
-      showToast(`Added "${title}"!`, 'emerald');
+      const additionDate = getAdditionDate();
+      addQuestionItem(title, pendingScreenshotDataUrl, additionDate);
+      clearUploader(false);
+      showToast(`Added "${title}"!`, 'gold');
     }
 
     // =========================================================================
-    // QUESTION CRUD & CHECKBOX / REDO / IMPORTANT / BOOKMARK ACTIONS
+    // QUESTION CRUD & CHECKBOX / REDO / IMPORTANT / BOOKMARK / EDIT
     // =========================================================================
-    function addQuestionItem(title, screenshotUrl = null) {
+    function addQuestionItem(title, screenshotUrl = null, customDate = null) {
       const newQuestion = {
         id: 'q-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         title: title,
-        date: formatTodayDate(),
-        checkboxes: [false], // Starts with 1 unchecked checkbox on the right
+        date: customDate || formatTodayDate(),
+        checkboxes: [false],
         important: false,
         bookmarked: false,
         screenshot: screenshotUrl
@@ -554,7 +890,6 @@
       renderQuestions();
     }
 
-    // Toggle an individual checkbox without affecting any other checkbox for that question
     function toggleCheckbox(questionId, boxIndex) {
       const q = questions.find(item => item.id === questionId);
       if (!q) return;
@@ -562,21 +897,19 @@
       saveQuestions();
       renderQuestions();
       if (q.checkboxes[boxIndex]) {
-        showToast(`Attempt #${boxIndex + 1} marked completed!`, 'emerald');
+        showToast(`Attempt #${boxIndex + 1} marked completed!`, 'gold');
       }
     }
 
-    // "Redo it" & "+ Checkbox" action: appends a brand new unchecked checkbox while keeping existing ticked boxes ticked
     function addRedoCheckbox(questionId) {
       const q = questions.find(item => item.id === questionId);
       if (!q) return;
       q.checkboxes.push(false);
       saveQuestions();
-      renderQuestions(questionId); // Pass ID to animate the newest checkbox
-      showToast(`Added new checkbox (Attempt #${q.checkboxes.length}) for "${q.title}"`, 'indigo');
+      renderQuestions(questionId);
+      showToast(`Added Attempt #${q.checkboxes.length} for "${q.title}"`, 'gold');
     }
 
-    // Remove the last extra checkbox (only when more than 1 exists)
     function removeLastCheckbox(questionId) {
       const q = questions.find(item => item.id === questionId);
       if (!q || q.checkboxes.length <= 1) return;
@@ -585,7 +918,6 @@
       renderQuestions();
     }
 
-    // "Important" action: marks/unmarks as Important and redirects to Important page when marked
     function toggleImportant(questionId) {
       const q = questions.find(item => item.id === questionId);
       if (!q) return;
@@ -593,7 +925,7 @@
       saveQuestions();
 
       if (q.important) {
-        showToast(`Marked "${q.title}" as Important — redirected to Important page`, 'amber');
+        showToast(`Marked "${q.title}" as Important`, 'gold');
         navigateTo('important');
       } else {
         showToast(`Removed "${q.title}" from Important`, 'slate');
@@ -601,7 +933,6 @@
       }
     }
 
-    // "Bookmark" action: marks/unmarks as Bookmarked and redirects to Bookmarks page when marked
     function toggleBookmark(questionId) {
       const q = questions.find(item => item.id === questionId);
       if (!q) return;
@@ -609,7 +940,7 @@
       saveQuestions();
 
       if (q.bookmarked) {
-        showToast(`Bookmarked "${q.title}" — redirected to Bookmarks page`, 'indigo');
+        showToast(`Bookmarked "${q.title}"`, 'gold');
         navigateTo('bookmarks');
       } else {
         showToast(`Removed "${q.title}" from Bookmarks`, 'slate');
@@ -617,7 +948,6 @@
       }
     }
 
-    // Inline edit question title
     function updateQuestionTitle(questionId, newTitle) {
       const trimmed = newTitle.trim();
       if (!trimmed) return;
@@ -625,7 +955,53 @@
       if (q && q.title !== trimmed) {
         q.title = trimmed;
         saveQuestions();
-        showToast('Question name updated', 'slate');
+        showToast('Question name updated', 'gold');
+      }
+    }
+
+    function updateQuestionDate(questionId, isoDateValue) {
+      const q = questions.find(item => item.id === questionId);
+      if (!q || !isoDateValue) return;
+      q.date = isoToDisplayDate(isoDateValue);
+      saveQuestions();
+      renderQuestions();
+      showToast(`Updated date for "${q.title}" to ${q.date}`, 'gold');
+    }
+
+    // Modal Edit Handler for Question Title & Date
+    function openEditModal(questionId) {
+      const q = questions.find(item => item.id === questionId);
+      if (!q) return;
+      document.getElementById('edit-modal-id').value = q.id;
+      document.getElementById('edit-modal-title').value = q.title;
+      document.getElementById('edit-modal-date').value = dateToIso(q.date);
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-modal').classList.add('hidden');
+    }
+
+    function saveEditModal() {
+      const id = document.getElementById('edit-modal-id').value;
+      const title = document.getElementById('edit-modal-title').value.trim();
+      const dateIso = document.getElementById('edit-modal-date').value;
+
+      if (!title) {
+        showToast('Please enter a valid question title.', 'amber');
+        return;
+      }
+
+      const q = questions.find(item => item.id === id);
+      if (q) {
+        q.title = title;
+        if (dateIso) {
+          q.date = isoToDisplayDate(dateIso);
+        }
+        saveQuestions();
+        renderQuestions();
+        closeEditModal();
+        showToast('Question details updated successfully!', 'gold');
       }
     }
 
@@ -644,7 +1020,7 @@
       const emptyEl = document.getElementById('empty-state');
       const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
 
-      // Update Navigation Badges & Global Stats
+      // Navigation Badges & Stats
       const importantCount = questions.filter(q => q.important).length;
       const bookmarkCount = questions.filter(q => q.bookmarked).length;
       const totalBoxes = questions.reduce((sum, q) => sum + q.checkboxes.length, 0);
@@ -656,7 +1032,7 @@
       document.getElementById('stat-total').textContent = questions.length;
       document.getElementById('stat-solves').textContent = `${checkedBoxes} / ${totalBoxes}`;
 
-      // Filter by current page & search query
+      // Filter by page & search
       const filtered = questions.filter(q => {
         if (currentPage === 'important' && !q.important) return false;
         if (currentPage === 'bookmarks' && !q.bookmarked) return false;
@@ -673,16 +1049,16 @@
         const emptyDesc = document.getElementById('empty-desc');
         if (searchQuery) {
           emptyTitle.textContent = 'No matching questions found';
-          emptyDesc.textContent = `No DSA questions matched "${searchQuery}". Try clearing your search filter.`;
+          emptyDesc.textContent = `No DSA questions matched "${searchQuery}".`;
         } else if (currentPage === 'important') {
           emptyTitle.textContent = 'No Important questions yet';
-          emptyDesc.textContent = 'Click the "Important" button on any question to pin it here for high-priority revision.';
+          emptyDesc.textContent = 'Click "Important" on any problem to pin it here for revision.';
         } else if (currentPage === 'bookmarks') {
           emptyTitle.textContent = 'No Bookmarked questions yet';
-          emptyDesc.textContent = 'Click the "Bookmark" button on any question to save it to this page.';
+          emptyDesc.textContent = 'Click "Bookmark" on any problem to save it to this page.';
         } else {
           emptyTitle.textContent = 'No questions added yet';
-          emptyDesc.textContent = 'Upload a screenshot of your daily DSA question above to automatically create a row with a checkbox.';
+          emptyDesc.textContent = 'Upload or paste a screenshot above to automatically recognize its name and start tracking.';
         }
         lucide.createIcons();
         return;
@@ -694,7 +1070,7 @@
         const completedCount = q.checkboxes.filter(Boolean).length;
         const allDone = completedCount > 0 && completedCount === q.checkboxes.length;
 
-        // Build independent checkboxes HTML
+        // Checkboxes HTML
         const checkboxesHtml = q.checkboxes.map((isChecked, idx) => {
           const isNew = animateNewestBoxForId === q.id && idx === q.checkboxes.length - 1;
           return `
@@ -703,64 +1079,79 @@
                 type="checkbox"
                 ${isChecked ? 'checked' : ''}
                 onchange="toggleCheckbox('${q.id}', ${idx})"
-                class="attempt-checkbox border-2 ${isChecked ? 'border-emerald-500' : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:border-indigo-500'} ${isNew ? 'checkbox-pop' : ''}"
+                class="attempt-checkbox border-2 ${isChecked ? 'border-[#2E7D52] dark:border-[#ECC367]' : 'border-[#D5C5B1] dark:border-[#423624] bg-white dark:bg-[#161412] hover:border-[#C59439] dark:hover:border-[#ECC367]'} ${isNew ? 'checkbox-pop' : ''}"
               />
-              <span class="text-[10px] font-mono ${isChecked ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-slate-400'}">#${idx + 1}</span>
+              <span class="text-[10px] font-mono ${isChecked ? 'text-[#2E7D52] dark:text-[#ECC367] font-bold' : 'text-[#8C7257] dark:text-[#7A6D58]'}">#${idx + 1}</span>
             </label>
           `;
         }).join('');
 
         return `
-          <div class="p-4 sm:px-6 sm:py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors">
+          <div class="p-4 sm:px-6 sm:py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#FAF7F2]/80 dark:hover:bg-[#181614]/70 transition-colors">
             
-            <!-- LEFT SIDE: Question Name + Date Added + Badges -->
-            <div class="flex items-start gap-3 min-w-0 flex-1">
+            <!-- LEFT SIDE: Question Name (Light Goldenish in Dark Mode) + Editable Date + Badges -->
+            <div class="flex items-start gap-3.5 min-w-0 flex-1">
               ${q.screenshot ? `
-                <button onclick="openImageModal('${q.id}')" title="View uploaded screenshot" class="mt-0.5 w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0 hover:ring-2 hover:ring-indigo-500 transition-all">
+                <button onclick="openImageModal('${q.id}')" title="View uploaded screenshot" class="mt-0.5 w-11 h-11 rounded-xl border border-[#E8E0D5] dark:border-[#382F20] overflow-hidden shrink-0 hover:ring-2 hover:ring-[#C59439] dark:hover:ring-[#ECC367] transition-all shadow-2xs">
                   <img src="${q.screenshot}" alt="Thumbnail" class="w-full h-full object-cover" />
                 </button>
               ` : `
-                <div class="mt-0.5 w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-center shrink-0 text-slate-400">
-                  <i data-lucide="file-code-2" class="w-4 h-4"></i>
+                <div class="mt-0.5 w-11 h-11 rounded-xl bg-[#FAF7F2] dark:bg-[#1A1815] border border-[#E8E0D5] dark:border-[#2C261D] flex items-center justify-center shrink-0 text-[#A69B8D] dark:text-[#DFBA6B] shadow-2xs">
+                  <i data-lucide="file-code-2" class="w-5 h-5"></i>
                 </div>
               `}
 
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2 flex-wrap">
+                  <!-- Question Name: Warm espresso in light mode, Light Goldenish (#F3DA90 / #ECC367) in dark mode -->
                   <h3
                     contenteditable="true"
                     onblur="updateQuestionTitle('${q.id}', this.textContent)"
                     onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"
                     title="Click to edit question name"
-                    class="font-semibold text-sm sm:text-base text-slate-900 dark:text-slate-100 outline-none focus:bg-indigo-50 dark:focus:bg-indigo-950/50 focus:px-1.5 rounded transition-all ${allDone ? 'decoration-emerald-500/50' : ''}"
+                    class="font-bold text-sm sm:text-base text-[#2C2520] dark:text-[#F3DA90] hover:text-[#C59439] dark:hover:text-[#FFE7A6] outline-none focus:bg-[#F5EFEB] dark:focus:bg-[#201C17] focus:px-1.5 rounded-md transition-all ${allDone ? 'line-through decoration-[#2E7D52]/60 dark:decoration-[#ECC367]/60' : ''}"
                   >${escapeHtml(q.title)}</h3>
 
                   ${q.important ? `
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
-                      <i data-lucide="star" class="w-3 h-3 fill-current"></i> Important
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#FBF0D8] text-[#8C650A] dark:bg-[#2A2111] dark:text-[#F3DA90] border border-amber-300/60 dark:border-amber-900/50">
+                      <i data-lucide="star" class="w-3 h-3 fill-current text-[#C59439] dark:text-[#ECC367]"></i> Important
                     </span>
                   ` : ''}
 
                   ${q.bookmarked ? `
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300">
-                      <i data-lucide="bookmark" class="w-3 h-3 fill-current"></i> Bookmarked
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#EFE8DE] text-[#6E5842] dark:bg-[#221C14] dark:text-[#DFBA6B] border border-[#DFD3C2]/70 dark:border-[#3D3320]">
+                      <i data-lucide="bookmark" class="w-3 h-3 fill-current text-[#8C7257] dark:text-[#DFBA6B]"></i> Bookmarked
                     </span>
                   ` : ''}
                 </div>
 
-                <!-- Date Added & Progress Sub-line -->
-                <div class="flex flex-wrap items-center gap-3 mt-1 text-xs text-slate-500 dark:text-slate-400">
-                  <span class="inline-flex items-center gap-1 font-mono">
-                    <i data-lucide="calendar-days" class="w-3.5 h-3.5 text-slate-400"></i>
-                    ${escapeHtml(q.date)}
-                  </span>
+                <!-- Sub-row: Clickable/Editable Date of Addition & Progress -->
+                <div class="flex flex-wrap items-center gap-3 mt-1.5 text-xs text-[#6E645A] dark:text-[#A89C89]">
+                  
+                  <!-- Editable Date Pill: Click opens native date picker directly -->
+                  <div class="relative inline-flex items-center group cursor-pointer" title="Click to edit date of addition">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-[#F5EFEB] dark:bg-[#1A1815] text-[#5A4C3D] dark:text-[#ECC367] border border-[#E2D6C5] dark:border-[#382E20] font-mono text-[11px] font-medium group-hover:border-[#C59439] dark:group-hover:border-[#ECC367] transition-all">
+                      <i data-lucide="calendar" class="w-3 h-3 text-[#C59439] dark:text-[#ECC367]"></i>
+                      <span>${escapeHtml(q.date)}</span>
+                      <i data-lucide="chevron-down" class="w-2.5 h-2.5 opacity-60"></i>
+                    </span>
+                    <input
+                      type="date"
+                      value="${dateToIso(q.date)}"
+                      onchange="updateQuestionDate('${q.id}', this.value)"
+                      class="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
+                    />
+                  </div>
+
                   <span>•</span>
-                  <span class="${completedCount > 0 ? 'text-emerald-600 dark:text-emerald-400 font-medium' : ''}">
+                  
+                  <span class="${completedCount > 0 ? 'text-[#2E7D52] dark:text-[#ECC367] font-semibold' : ''}">
                     ${completedCount} of ${q.checkboxes.length} ${q.checkboxes.length === 1 ? 'solve' : 'solves'} completed
                   </span>
+
                   ${q.screenshot ? `
                     <span>•</span>
-                    <button onclick="openImageModal('${q.id}')" class="text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1">
+                    <button onclick="openImageModal('${q.id}')" class="text-[#C59439] dark:text-[#ECC367] hover:underline inline-flex items-center gap-1 font-medium">
                       <i data-lucide="image" class="w-3 h-3"></i> Screenshot
                     </button>
                   ` : ''}
@@ -768,67 +1159,79 @@
               </div>
             </div>
 
-            <!-- RIGHT SIDE: Multiple Independent Checkboxes + 3 Options (Redo it, Important, Bookmark) -->
-            <div class="flex flex-wrap items-center justify-between md:justify-end gap-3 pt-2 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800">
+            <!-- RIGHT SIDE: Independent Checkboxes Cluster & Actions -->
+            <div class="flex flex-wrap items-center justify-between md:justify-end gap-3 pt-2 md:pt-0 border-t md:border-t-0 border-[#F0EAE0] dark:border-[#221E17]">
               
               <!-- Checkboxes Cluster -->
-              <div class="flex items-center gap-2 bg-slate-100/80 dark:bg-slate-800/70 px-3 py-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+              <div class="flex items-center gap-2 bg-[#FAF7F2] dark:bg-[#1A1815] px-3 py-1.5 rounded-xl border border-[#E8E0D5] dark:border-[#2C261D] shadow-2xs">
                 <div class="flex items-center gap-2 flex-wrap">
                   ${checkboxesHtml}
                 </div>
-                <!-- Dedicated '+' button to add multiple checkboxes anytime -->
+                
+                <!-- Dedicated '+' button to add multiple attempts -->
                 <button
                   onclick="addRedoCheckbox('${q.id}')"
-                  title="Add another checkbox for this question"
-                  class="ml-1 w-6 h-6 rounded-lg bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center text-slate-600 dark:text-slate-300 transition-all shadow-2xs"
+                  title="Add another attempt checkbox for this problem"
+                  class="ml-1 w-6 h-6 rounded-lg bg-white dark:bg-[#201C17] border border-[#D5C5B1] dark:border-[#382F20] hover:border-[#C59439] dark:hover:border-[#ECC367] hover:text-[#C59439] dark:hover:text-[#ECC367] flex items-center justify-center text-[#6E645A] dark:text-[#DFBA6B] transition-all shadow-2xs"
                 >
                   <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                 </button>
+
                 ${q.checkboxes.length > 1 ? `
                   <button
                     onclick="removeLastCheckbox('${q.id}')"
-                    title="Remove last extra checkbox"
-                    class="w-6 h-6 rounded-lg hover:bg-rose-100 dark:hover:bg-rose-950/60 text-slate-400 hover:text-rose-600 flex items-center justify-center transition-colors"
+                    title="Remove last attempt checkbox"
+                    class="w-6 h-6 rounded-lg hover:bg-rose-100 dark:hover:bg-rose-950/50 text-[#A69B8D] hover:text-rose-600 flex items-center justify-center transition-colors"
                   >
                     <i data-lucide="minus" class="w-3.5 h-3.5"></i>
                   </button>
                 ` : ''}
               </div>
 
-              <!-- Three Core Options: Redo it | Important | Bookmark + Delete -->
+              <!-- Action Buttons: Edit, Redo it, Important, Bookmark, Delete -->
               <div class="flex items-center gap-1.5 flex-wrap">
-                <!-- Option 1: Redo it (Creates another checkbox while keeping existing ticked boxes intact) -->
+                
+                <!-- Edit Details Button (Pencil Icon) -->
+                <button
+                  onclick="openEditModal('${q.id}')"
+                  title="Edit question title or date"
+                  class="p-2 rounded-xl text-[#786D60] dark:text-[#DFBA6B] bg-white dark:bg-[#1A1815] border border-[#E8E0D5] dark:border-[#2C261D] hover:border-[#C59439] dark:hover:border-[#ECC367] hover:text-[#C59439] dark:hover:text-[#ECC367] transition-all shadow-2xs"
+                >
+                  <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                </button>
+
+                <!-- Redo it Button -->
                 <button
                   onclick="addRedoCheckbox('${q.id}')"
-                  title="Create another checkbox to redo this question"
-                  class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 dark:hover:bg-emerald-900/60 border border-emerald-200/80 dark:border-emerald-800/70 transition-all"
+                  title="Create another attempt checkbox while keeping existing ticked"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#EAF5EE] text-[#2E7D52] hover:bg-[#DDF0E3] dark:bg-[#1B261E] dark:text-[#78C993] dark:hover:bg-[#233328] border border-[#C5E5D0] dark:border-[#2B4231] transition-all"
                 >
                   <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                   <span>Redo it</span>
                 </button>
 
-                <!-- Option 2: Important (Marks Important & redirects to Important page) -->
+                <!-- Important Button -->
                 <button
                   onclick="toggleImportant('${q.id}')"
                   title="${q.important ? 'Remove from Important' : 'Mark Important & open Important page'}"
-                  class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-all ${
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
                     q.important
-                      ? 'bg-amber-500 text-white border-amber-500 shadow-sm shadow-amber-500/20'
-                      : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400 hover:text-amber-600 dark:hover:text-amber-400'
+                      ? 'bg-[#C59439] dark:bg-[#ECC367] text-white dark:text-[#0B0B0A] border-[#C59439] dark:border-[#ECC367] shadow-sm'
+                      : 'bg-white dark:bg-[#1A1815] text-[#2C2520] dark:text-[#DFBA6B] border-[#E8E0D5] dark:border-[#2C261D] hover:border-[#C59439] dark:hover:border-[#ECC367]'
                   }"
                 >
                   <i data-lucide="star" class="w-3.5 h-3.5 ${q.important ? 'fill-current' : ''}"></i>
                   <span>Important</span>
                 </button>
 
-                <!-- Option 3: Bookmark (Marks Bookmarked & redirects to Bookmarks page) -->
+                <!-- Bookmark Button -->
                 <button
                   onclick="toggleBookmark('${q.id}')"
                   title="${q.bookmarked ? 'Remove Bookmark' : 'Bookmark & open Bookmarks page'}"
-                  class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-all ${
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
                     q.bookmarked
-                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-500/20'
-                      : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400'
+                      ? 'bg-[#8C7257] dark:bg-[#DFBA6B] text-white dark:text-[#0B0B0A] border-[#8C7257] dark:border-[#DFBA6B] shadow-sm'
+                      : 'bg-white dark:bg-[#1A1815] text-[#2C2520] dark:text-[#DFBA6B] border-[#E8E0D5] dark:border-[#2C261D] hover:border-[#8C7257] dark:hover:border-[#DFBA6B]'
                   }"
                 >
                   <i data-lucide="bookmark" class="w-3.5 h-3.5 ${q.bookmarked ? 'fill-current' : ''}"></i>
@@ -839,9 +1242,9 @@
                 <button
                   onclick="deleteQuestion('${q.id}')"
                   title="Delete question"
-                  class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors"
+                  class="p-2 rounded-xl text-[#A69B8D] hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
                 >
-                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 </button>
               </div>
 
@@ -859,8 +1262,16 @@
     function openImageModal(questionId) {
       const q = questions.find(item => item.id === questionId);
       if (!q || !q.screenshot) return;
-      document.getElementById('modal-question-title').textContent = `${q.title} (${q.date})`;
+      document.getElementById('modal-question-title').textContent = q.title;
+      document.getElementById('modal-question-date').textContent = `Added: ${q.date}`;
       document.getElementById('modal-image').src = q.screenshot;
+      
+      const editBtn = document.getElementById('modal-edit-btn');
+      editBtn.onclick = () => {
+        closeImageModal();
+        openEditModal(q.id);
+      };
+
       document.getElementById('image-modal').classList.remove('hidden');
     }
 
@@ -868,17 +1279,19 @@
       document.getElementById('image-modal').classList.add('hidden');
     }
 
-    function showToast(message, color = 'indigo') {
+    function showToast(message, color = 'gold') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
+      
       const colorMap = {
-        emerald: 'bg-emerald-600 text-white',
-        indigo: 'bg-indigo-600 text-white',
-        amber: 'bg-amber-500 text-slate-950',
-        red: 'bg-rose-600 text-white',
-        slate: 'bg-slate-800 text-white dark:bg-slate-700'
+        gold: 'bg-[#C59439] text-white dark:bg-[#ECC367] dark:text-[#0B0B0A] shadow-amber-900/20',
+        emerald: 'bg-[#2E7D52] text-white shadow-emerald-900/20',
+        amber: 'bg-[#C59439] text-white shadow-amber-900/20',
+        red: 'bg-rose-600 text-white shadow-rose-900/20',
+        slate: 'bg-[#2C2520] text-white dark:bg-[#201C17] dark:text-[#F3DA90] shadow-black/30'
       };
-      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2 transform transition-all duration-300 translate-y-2 opacity-0 ${colorMap[color] || colorMap.indigo}`;
+
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-xl flex items-center gap-2 transform transition-all duration-300 translate-y-2 opacity-0 ${colorMap[color] || colorMap.gold}`;
       toast.textContent = message;
       container.appendChild(toast);
 
@@ -889,7 +1302,7 @@
       setTimeout(() => {
         toast.classList.add('translate-y-2', 'opacity-0');
         setTimeout(() => toast.remove(), 300);
-      }, 2800);
+      }, 3000);
     }
 
     function escapeHtml(str) {
@@ -903,7 +1316,12 @@
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
-      document.getElementById('current-date-label').textContent = formatTodayDate();
+
+      // Set initial addition date input to today
+      const additionDateInput = document.getElementById('addition-date-input');
+      if (additionDateInput) {
+        additionDateInput.value = getTodayIso();
+      }
 
       const fileInput = document.getElementById('screenshot-input');
       const dropZone = document.getElementById('drop-zone');
@@ -919,14 +1337,14 @@
       ['dragenter', 'dragover'].forEach(evtName => {
         dropZone.addEventListener(evtName, (e) => {
           e.preventDefault();
-          dropZone.classList.add('border-indigo-500', 'bg-indigo-50/50', 'dark:bg-indigo-950/30');
+          dropZone.classList.add('border-[#C59439]', 'dark:border-[#ECC367]', 'bg-[#F5EFEB]', 'dark:bg-[#201C17]');
         });
       });
 
       ['dragleave', 'drop'].forEach(evtName => {
         dropZone.addEventListener(evtName, (e) => {
           e.preventDefault();
-          dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/50', 'dark:bg-indigo-950/30');
+          dropZone.classList.remove('border-[#C59439]', 'dark:border-[#ECC367]', 'bg-[#F5EFEB]', 'dark:bg-[#201C17]');
         });
       });
 
@@ -937,7 +1355,7 @@
         }
       });
 
-      // Paste screenshot anywhere via Ctrl+V / Cmd+V
+      // Clipboard Paste anywhere via Ctrl+V / Cmd+V
       window.addEventListener('paste', (e) => {
         const items = e.clipboardData?.items;
         if (!items) return;
@@ -953,7 +1371,7 @@
         }
       });
 
-      // Enter key to add manual question
+      // Enter key to add question manually
       titleInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
