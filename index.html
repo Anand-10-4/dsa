@@ -74,6 +74,10 @@
     
     html {
       scroll-behavior: smooth;
+      color-scheme: light;
+    }
+    html.dark {
+      color-scheme: dark;
     }
 
     /* Custom Checkbox Animation with Luxury Light Gold (Dark) & Forest Emerald (Light) */
@@ -321,8 +325,8 @@
       </div>
     </section>
 
-    <!-- Stats & Search Toolbar -->
-    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <!-- Stats, Sort, Date Filter & Search Toolbar -->
+    <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
       <!-- Quick Stats Pills -->
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <div class="px-3 py-1.5 rounded-xl bg-white dark:bg-[#141312] border border-[#E8E0D5] dark:border-[#28231B] flex items-center gap-1.5 shadow-2xs">
@@ -337,18 +341,74 @@
         </div>
       </div>
 
-      <!-- Search Input -->
-      <div class="relative w-full sm:w-72">
-        <i data-lucide="search" class="w-4 h-4 text-[#A69B8D] dark:text-[#7A6E5C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-        <input
-          id="search-input"
-          type="text"
-          oninput="renderQuestions()"
-          placeholder="Search questions or date..."
-          class="w-full pl-9 pr-4 py-2 rounded-xl bg-white dark:bg-[#141312] border border-[#E8E0D5] dark:border-[#28231B] text-xs sm:text-sm text-[#2C2520] dark:text-[#F3DA90] placeholder-[#A69B8D] dark:placeholder-[#6E6352] focus:outline-none focus:border-[#C59439] dark:focus:border-[#ECC367] shadow-2xs transition-all"
-        />
+      <!-- Sort, Date Picker Filter & Search Controls -->
+      <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto lg:justify-end">
+        <!-- Sort Dropdown -->
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#141312] border border-[#E8E0D5] dark:border-[#28231B] shadow-2xs">
+          <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-[#C59439] dark:text-[#ECC367] shrink-0"></i>
+          <select
+            id="sort-select"
+            onchange="handleSortChange(this.value)"
+            title="Sort questions"
+            class="bg-transparent text-xs font-semibold text-[#2C2520] dark:text-[#F3DA90] focus:outline-none cursor-pointer pr-1"
+          >
+            <option value="date-desc" class="bg-white dark:bg-[#141312]">Date: Newest First</option>
+            <option value="date-asc" class="bg-white dark:bg-[#141312]">Date: Oldest First</option>
+            <option value="title-asc" class="bg-white dark:bg-[#141312]">Name: A → Z</option>
+            <option value="title-desc" class="bg-white dark:bg-[#141312]">Name: Z → A</option>
+            <option value="pending-first" class="bg-white dark:bg-[#141312]">Unsolved First</option>
+          </select>
+        </div>
+
+        <!-- Choose Date Filter -->
+        <div id="filter-date-wrap" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#141312] border border-[#E8E0D5] dark:border-[#28231B] shadow-2xs transition-colors">
+          <label for="filter-date-input" class="text-xs font-semibold text-[#786D60] dark:text-[#DFBA6B] flex items-center gap-1.5 cursor-pointer select-none whitespace-nowrap">
+            <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#C59439] dark:text-[#ECC367]"></i>
+            <span>Date:</span>
+          </label>
+          <input
+            id="filter-date-input"
+            type="date"
+            onchange="handleDateFilterChange()"
+            title="Choose a date to view questions added on that date"
+            class="bg-transparent text-xs font-mono font-medium text-[#2C2520] dark:text-[#F3DA90] focus:outline-none cursor-pointer"
+          />
+          <button
+            id="clear-date-filter-btn"
+            type="button"
+            onclick="clearDateFilter()"
+            title="Show all dates"
+            class="hidden ml-0.5 p-0.5 rounded-md text-[#786D60] hover:text-[#C59439] dark:text-[#A89C89] dark:hover:text-[#ECC367] hover:bg-[#F5EFEB] dark:hover:bg-[#201C17] transition-colors"
+          >
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative flex-1 sm:flex-initial sm:w-56">
+          <i data-lucide="search" class="w-4 h-4 text-[#A69B8D] dark:text-[#7A6E5C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="search-input"
+            type="text"
+            oninput="renderQuestions()"
+            placeholder="Search questions or date..."
+            class="w-full pl-9 pr-4 py-1.5 sm:py-2 rounded-xl bg-white dark:bg-[#141312] border border-[#E8E0D5] dark:border-[#28231B] text-xs sm:text-sm text-[#2C2520] dark:text-[#F3DA90] placeholder-[#A69B8D] dark:placeholder-[#6E6352] focus:outline-none focus:border-[#C59439] dark:focus:border-[#ECC367] shadow-2xs transition-all"
+          />
+        </div>
       </div>
     </section>
+
+    <!-- Active Date Filter Banner -->
+    <div id="active-filter-banner" class="hidden flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-[#FDF8EE] dark:bg-[#1A160E] border border-[#E2D5C3] dark:border-[#3D3320] text-xs">
+      <div class="flex items-center gap-2 text-[#5A4C3D] dark:text-[#F3DA90]">
+        <i data-lucide="calendar-check" class="w-4 h-4 text-[#C59439] dark:text-[#ECC367]"></i>
+        <span>Showing questions added on <strong id="active-filter-date-label" class="font-mono"></strong> (<span id="active-filter-count">0</span>)</span>
+      </div>
+      <button type="button" onclick="clearDateFilter()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold bg-white dark:bg-[#201C17] border border-[#E2D6C5] dark:border-[#382F20] text-[#786D60] dark:text-[#ECC367] hover:border-[#C59439] dark:hover:border-[#ECC367] transition-colors">
+        <i data-lucide="x" class="w-3 h-3"></i>
+        <span>Show All Dates</span>
+      </button>
+    </div>
 
     <!-- Questions List Container -->
     <section class="bg-white dark:bg-[#141312] rounded-2xl border border-[#E8E0D5] dark:border-[#28231B] shadow-sm shadow-[#2C2520]/5 overflow-hidden transition-all">
@@ -370,6 +430,10 @@
         <p id="empty-desc" class="text-xs sm:text-sm text-[#6E645A] dark:text-[#A89C89] max-w-md mx-auto mt-1">
           Upload a screenshot of your daily DSA problem above to automatically recognize its name and start tracking.
         </p>
+        <button id="empty-clear-date-btn" type="button" onclick="clearDateFilter()" class="hidden mt-4 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#FAF7F2] dark:bg-[#1A1815] border border-[#E2D6C5] dark:border-[#382F20] text-[#5A4C3D] dark:text-[#ECC367] hover:border-[#C59439] dark:hover:border-[#ECC367] transition-colors">
+          <i data-lucide="calendar-x" class="w-3.5 h-3.5"></i>
+          <span>Show All Dates</span>
+        </button>
       </div>
     </section>
   </main>
@@ -457,8 +521,11 @@
     // =========================================================================
     const STORAGE_KEY = 'dsa_pulse_questions_v1';
     const THEME_KEY = 'dsa_pulse_theme';
+    const SORT_KEY = 'dsa_pulse_sort';
 
     let currentPage = 'all'; // 'all' | 'important' | 'bookmarks'
+    let currentSort = localStorage.getItem(SORT_KEY) || 'date-desc';
+    let filterDateIso = '';
     let pendingScreenshotDataUrl = null;
 
     // Default sample items formatted with clean titles & dates
@@ -537,10 +604,38 @@
       return `${year}-${month}-${day}`;
     }
 
+    const MONTH_INDEX = {
+      jan: 1, january: 1,
+      feb: 2, february: 2,
+      mar: 3, march: 3,
+      apr: 4, april: 4,
+      may: 5,
+      jun: 6, june: 6,
+      jul: 7, july: 7,
+      aug: 8, august: 8,
+      sep: 9, sept: 9, september: 9,
+      oct: 10, october: 10,
+      nov: 11, november: 11,
+      dec: 12, december: 12
+    };
+
     function dateToIso(dateStr) {
       if (!dateStr) return getTodayIso();
-      if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr;
-      const d = new Date(dateStr);
+      const trimmed = String(dateStr).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return trimmed;
+
+      // Explicitly parse "Nov 29, 2026" / "December 2, 2026" cleanly without timezone shifts
+      const mdyMatch = trimmed.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/);
+      if (mdyMatch) {
+        const month = MONTH_INDEX[mdyMatch[1].toLowerCase()];
+        const day = Number(mdyMatch[2]);
+        const year = Number(mdyMatch[3]);
+        if (month && day >= 1 && day <= 31 && year >= 1900) {
+          return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        }
+      }
+
+      const d = new Date(trimmed);
       if (isNaN(d.getTime())) return getTodayIso();
       const year = d.getFullYear();
       const month = String(d.getMonth() + 1).padStart(2, '0');
@@ -887,6 +982,12 @@
       };
       questions.unshift(newQuestion);
       saveQuestions();
+
+      // If a different date filter is currently active, clear it so the newly added question is visible
+      if (filterDateIso && dateToIso(newQuestion.date) !== filterDateIso) {
+        clearDateFilter(false);
+      }
+
       renderQuestions();
     }
 
@@ -1013,12 +1114,77 @@
     }
 
     // =========================================================================
-    // RENDERING UI
+    // SORTING, DATE FILTERING & RENDERING UI
     // =========================================================================
+    function handleSortChange(sortValue) {
+      currentSort = sortValue || 'date-desc';
+      localStorage.setItem(SORT_KEY, currentSort);
+      renderQuestions();
+    }
+
+    function updateDateFilterUi() {
+      const dateWrap = document.getElementById('filter-date-wrap');
+      const clearBtn = document.getElementById('clear-date-filter-btn');
+      if (filterDateIso) {
+        clearBtn?.classList.remove('hidden');
+        dateWrap?.classList.remove('border-[#E8E0D5]', 'dark:border-[#28231B]');
+        dateWrap?.classList.add('border-[#C59439]', 'dark:border-[#ECC367]');
+      } else {
+        clearBtn?.classList.add('hidden');
+        dateWrap?.classList.remove('border-[#C59439]', 'dark:border-[#ECC367]');
+        dateWrap?.classList.add('border-[#E8E0D5]', 'dark:border-[#28231B]');
+      }
+    }
+
+    function handleDateFilterChange() {
+      const input = document.getElementById('filter-date-input');
+      filterDateIso = input ? input.value : '';
+      updateDateFilterUi();
+      renderQuestions();
+    }
+
+    function clearDateFilter(shouldRender = true) {
+      const input = document.getElementById('filter-date-input');
+      if (input) input.value = '';
+      filterDateIso = '';
+      updateDateFilterUi();
+      if (shouldRender) renderQuestions();
+    }
+
+    function sortQuestionEntries(entries) {
+      return [...entries].sort((a, b) => {
+        const qa = a.q;
+        const qb = b.q;
+        const isoA = dateToIso(qa.date);
+        const isoB = dateToIso(qb.date);
+
+        if (currentSort === 'date-asc') {
+          return isoA.localeCompare(isoB) || (b.origIndex - a.origIndex);
+        }
+        if (currentSort === 'title-asc') {
+          return qa.title.localeCompare(qb.title, undefined, { numeric: true, sensitivity: 'base' })
+            || isoB.localeCompare(isoA);
+        }
+        if (currentSort === 'title-desc') {
+          return qb.title.localeCompare(qa.title, undefined, { numeric: true, sensitivity: 'base' })
+            || isoB.localeCompare(isoA);
+        }
+        if (currentSort === 'pending-first') {
+          const doneA = qa.checkboxes.filter(Boolean).length === qa.checkboxes.length ? 1 : 0;
+          const doneB = qb.checkboxes.filter(Boolean).length === qb.checkboxes.length ? 1 : 0;
+          return (doneA - doneB) || isoB.localeCompare(isoA) || (a.origIndex - b.origIndex);
+        }
+        // Default: 'date-desc' (Newest Date First, preserving newest-added within same day)
+        return isoB.localeCompare(isoA) || (a.origIndex - b.origIndex);
+      });
+    }
+
     function renderQuestions(animateNewestBoxForId = null) {
       const listEl = document.getElementById('questions-list');
       const emptyEl = document.getElementById('empty-state');
       const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
+      const activeBanner = document.getElementById('active-filter-banner');
+      const emptyClearDateBtn = document.getElementById('empty-clear-date-btn');
 
       // Navigation Badges & Stats
       const importantCount = questions.filter(q => q.important).length;
@@ -1032,22 +1198,49 @@
       document.getElementById('stat-total').textContent = questions.length;
       document.getElementById('stat-solves').textContent = `${checkedBoxes} / ${totalBoxes}`;
 
-      // Filter by page & search
-      const filtered = questions.filter(q => {
-        if (currentPage === 'important' && !q.important) return false;
-        if (currentPage === 'bookmarks' && !q.bookmarked) return false;
-        if (searchQuery) {
-          return q.title.toLowerCase().includes(searchQuery) || q.date.toLowerCase().includes(searchQuery);
-        }
-        return true;
-      });
+      // Filter by page, chosen date & search
+      const filteredEntries = questions
+        .map((q, origIndex) => ({ q, origIndex }))
+        .filter(({ q }) => {
+          if (currentPage === 'important' && !q.important) return false;
+          if (currentPage === 'bookmarks' && !q.bookmarked) return false;
+          if (filterDateIso && dateToIso(q.date) !== filterDateIso) return false;
+          if (searchQuery) {
+            return q.title.toLowerCase().includes(searchQuery) || q.date.toLowerCase().includes(searchQuery);
+          }
+          return true;
+        });
+
+      const filtered = sortQuestionEntries(filteredEntries).map(entry => entry.q);
+
+      if (filterDateIso) {
+        activeBanner.classList.remove('hidden');
+        document.getElementById('active-filter-date-label').textContent = isoToDisplayDate(filterDateIso);
+        document.getElementById('active-filter-count').textContent =
+          `${filtered.length} ${filtered.length === 1 ? 'question' : 'questions'}`;
+      } else {
+        activeBanner.classList.add('hidden');
+      }
 
       if (filtered.length === 0) {
         listEl.innerHTML = '';
         emptyEl.classList.remove('hidden');
         const emptyTitle = document.getElementById('empty-title');
         const emptyDesc = document.getElementById('empty-desc');
-        if (searchQuery) {
+
+        if (filterDateIso) {
+          emptyClearDateBtn?.classList.remove('hidden');
+        } else {
+          emptyClearDateBtn?.classList.add('hidden');
+        }
+
+        if (filterDateIso && searchQuery) {
+          emptyTitle.textContent = 'No matching questions found';
+          emptyDesc.textContent = `No DSA questions matched "${searchQuery}" on ${isoToDisplayDate(filterDateIso)}.`;
+        } else if (filterDateIso) {
+          emptyTitle.textContent = `No questions on ${isoToDisplayDate(filterDateIso)}`;
+          emptyDesc.textContent = 'No DSA questions were added on this date. Pick another date or show all dates.';
+        } else if (searchQuery) {
           emptyTitle.textContent = 'No matching questions found';
           emptyDesc.textContent = `No DSA questions matched "${searchQuery}".`;
         } else if (currentPage === 'important') {
@@ -1064,6 +1257,7 @@
         return;
       }
 
+      emptyClearDateBtn?.classList.add('hidden');
       emptyEl.classList.add('hidden');
 
       listEl.innerHTML = filtered.map(q => {
@@ -1321,6 +1515,12 @@
       const additionDateInput = document.getElementById('addition-date-input');
       if (additionDateInput) {
         additionDateInput.value = getTodayIso();
+      }
+
+      // Sync sort dropdown with saved preference
+      const sortSelect = document.getElementById('sort-select');
+      if (sortSelect) {
+        sortSelect.value = currentSort;
       }
 
       const fileInput = document.getElementById('screenshot-input');
